@@ -79,23 +79,29 @@ public:
 
     // Recursive Deletion
     Node* deleteNodeR(Node* root, int val) {
+        if (root == nullptr) return nullptr;
+
         if (root->val == val) {
             if (root->left == nullptr) {
                 Node* temp = root->right;
                 delete root;
                 return temp;
-            } else if (root->right == nullptr) {
+            }
+            else if (root->right == nullptr) {
                 Node* temp = root->left;
                 delete root;
                 return temp;
-            } else {
+            }
+            else {
                 Node* max = maxNode(root->left);
                 root->val = max->val;
                 root->left = deleteNodeR(root->left, max->val);
             }
-        } else if (val > root->val) {
+        }
+        else if (val > root->val) {
             root->right = deleteNodeR(root->right, val);
-        } else {
+        }
+        else {
             root->left = deleteNodeR(root->left, val);
         }
 
@@ -104,15 +110,30 @@ public:
 
     // Inorder Traversal
     void inorder(Node* root) {
-        if (root == nullptr) {
-            return;
-        }
+        if (root == nullptr) return;
 
         inorder(root->left);
         cout << root->val << " ";
         inorder(root->right);
     }
 };
+
+int main() {
+    BST bst;
+
+    bst.root = bst.insertNodeRecursive(bst.root, 5);
+    bst.root = bst.insertNodeRecursive(bst.root, 3);
+    bst.root = bst.insertNodeRecursive(bst.root, 7);
+    bst.root = bst.insertNodeRecursive(bst.root, 1);
+    bst.root = bst.insertNodeRecursive(bst.root, 6);
+    bst.root = bst.insertNodeRecursive(bst.root, 4);
+
+    bst.root = bst.deleteNodeR(bst.root, 5);
+
+    bst.inorder(bst.root);
+
+    return 0;
+}
 ```
 
 ## Time Complexity
