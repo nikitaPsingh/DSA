@@ -5,6 +5,9 @@
 
 ```cpp
 #include <iostream>
+#include <vector>
+#include <stack>
+#include <algorithm>
 using namespace std;
 
 class Node {
@@ -108,13 +111,87 @@ public:
         return root;
     }
 
-    // Inorder Traversal
+    // Recursive Inorder Traversal
     void inorder(Node* root) {
         if (root == nullptr) return;
 
         inorder(root->left);
         cout << root->val << " ";
         inorder(root->right);
+    }
+
+    // Iterative Inorder Traversal
+    vector<int> inorderI(Node* root) {
+        stack<Node*> st;
+        Node* curr = root;
+        vector<int> result;
+
+        while (curr || !st.empty()) {
+            while (curr) {
+                st.push(curr);
+                curr = curr->left;
+            }
+
+            curr = st.top();
+            st.pop();
+            result.push_back(curr->val);
+            curr = curr->right;
+        }
+
+        return result;
+    }
+
+    // Iterative Preorder Traversal
+    vector<int> preorderI(Node* root) {
+        stack<Node*> st;
+        Node* curr = root;
+        vector<int> result;
+
+        if (root == nullptr) return result;
+
+        st.push(root);
+
+        while (!st.empty()) {
+            curr = st.top();
+            st.pop();
+            result.push_back(curr->val);
+
+            if (curr->right) {
+                st.push(curr->right);
+            }
+            if (curr->left) {
+                st.push(curr->left);
+            }
+        }
+
+        return result;
+    }
+
+    // Iterative Postorder Traversal
+    vector<int> postorder(Node* root) {
+        stack<Node*> st;
+        Node* curr = root;
+        vector<int> result;
+
+        if (root == nullptr) return result;
+
+        st.push(root);
+
+        while (!st.empty()) {
+            curr = st.top();
+            st.pop();
+            result.push_back(curr->val);
+
+            if (curr->left) {
+                st.push(curr->left);
+            }
+            if (curr->right) {
+                st.push(curr->right);
+            }
+        }
+
+        reverse(result.begin(), result.end());
+        return result;
     }
 };
 
@@ -143,4 +220,18 @@ int main() {
 | Insertion | O(log n) | O(n) |
 | Deletion | O(log n) | O(n) |
 | Find Maximum | O(log n) | O(n) |
-| Inorder | O(n) | O(n) |
+| Inorder Traversal | O(n) | O(n) |
+| Preorder Traversal | O(n) | O(n) |
+| Postorder Traversal | O(n) | O(n) |
+
+## Space Complexity
+
+| Operation | Space |
+|---|---|
+| Iterative Insertion | O(1) |
+| Recursive Insertion | O(h) |
+| Deletion | O(h) |
+| Recursive Traversal | O(h) |
+| Iterative Traversals | O(h) |
+
+Here, `n` is the number of nodes and `h` is the height of the tree.
