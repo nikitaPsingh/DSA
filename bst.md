@@ -7,6 +7,7 @@
 #include <iostream>
 #include <vector>
 #include <stack>
+#include <queue>
 #include <algorithm>
 using namespace std;
 
@@ -147,10 +148,7 @@ public:
         Node* curr = root;
         vector<int> result;
 
-        if (root == nullptr) return result;
-
         st.push(root);
-
         while (!st.empty()) {
             curr = st.top();
             st.pop();
@@ -159,7 +157,7 @@ public:
             if (curr->right) {
                 st.push(curr->right);
             }
-            if (curr->left) {
+            else if (curr->left) {
                 st.push(curr->left);
             }
         }
@@ -173,10 +171,7 @@ public:
         Node* curr = root;
         vector<int> result;
 
-        if (root == nullptr) return result;
-
         st.push(root);
-
         while (!st.empty()) {
             curr = st.top();
             st.pop();
@@ -185,12 +180,47 @@ public:
             if (curr->left) {
                 st.push(curr->left);
             }
-            if (curr->right) {
+            else if (curr->right) {
                 st.push(curr->right);
             }
         }
 
         reverse(result.begin(), result.end());
+        return result;
+    }
+
+    // Level Order Traversal (BFS)
+    vector<vector<int>> levelOrder(Node* root) {
+        queue<Node*> q;
+        vector<vector<int>> result;
+
+        if (!root) {
+            return result;
+        }
+
+        q.push(root);
+
+        while (!q.empty()) {
+            int n = q.size();
+            vector<int> level;
+
+            for (int i = 0; i < n; i++) {
+                Node* curr = q.front();
+                q.pop();
+
+                level.push_back(curr->val);
+
+                if (curr->left) {
+                    q.push(curr->left);
+                }
+                else if (curr->right) {
+                    q.push(curr->right);
+                }
+            }
+
+            result.push_back(level);
+        }
+
         return result;
     }
 };
@@ -223,6 +253,7 @@ int main() {
 | Inorder Traversal | O(n) | O(n) |
 | Preorder Traversal | O(n) | O(n) |
 | Postorder Traversal | O(n) | O(n) |
+| Level Order Traversal | O(n) | O(n) |
 
 ## Space Complexity
 
@@ -231,7 +262,11 @@ int main() {
 | Iterative Insertion | O(1) |
 | Recursive Insertion | O(h) |
 | Deletion | O(h) |
-| Recursive Traversal | O(h) |
-| Iterative Traversals | O(h) |
+| Recursive Inorder | O(h) |
+| Iterative Inorder | O(h) |
+| Iterative Preorder | O(n) |
+| Iterative Postorder | O(n) |
+| Level Order | O(n) |
 
-Here, `n` is the number of nodes and `h` is the height of the tree.
+`n` = Number of nodes, `h` = Height of tree.
+```
